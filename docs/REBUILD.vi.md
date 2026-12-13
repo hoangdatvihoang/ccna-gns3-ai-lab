@@ -48,6 +48,20 @@ GNS3 Desktop là client; GNS3 VM là Main server/compute; Rocky là máy automat
 
 Repo không phân phối image Cisco, Windows hay image có license. Chỉ đưa filename/version/checksum và hướng dẫn tự cung cấp. Ảnh chụp giao diện tham chiếu nằm trong [`assets/screenshots`](../assets/screenshots/).
 
+### Ảnh tham khảo
+
+Các ảnh dưới đây minh họa những lựa chọn appliance và tên image đã thấy trong môi trường tham chiếu. Repo chỉ lưu ảnh chụp, không chứa image hệ điều hành.
+
+![Wizard import IOSv với IOSv 15.9(3)M12 sẵn sàng cài](../assets/screenshots/gns3-iosv-import.png)
+
+![Wizard import IOSvL2 với image 2020 đã cài](../assets/screenshots/gns3-iosvl2-import.png)
+
+![Tên file image IOSv và IOSvL2 trong thư mục tham chiếu](../assets/screenshots/cisco-image-filenames.png)
+
+![Chi tiết template IOSvL2 và tên image](../assets/screenshots/iosvl2-template-details.png)
+
+![Chi tiết template IOSv và tên image](../assets/screenshots/iosv-template-details.png)
+
 ## 4. Cài Rocky Linux làm máy automation
 
 Cài Rocky Linux với hai adapter VMware:
@@ -112,9 +126,22 @@ Healthcheck chỉ xác nhận baseline hạ tầng/template/image theo cấu hì
 
 ## 7. Kết nối AI qua RDC/MCP
 
-RDC là dịch vụ bên ngoài repo. Người dùng tự cài và authorize máy Rocky trong tài khoản ChatGPT/RDC của mình. Xác nhận thiết bị Rocky online trước khi yêu cầu AI chạy lệnh.
+RDC (Desktop Commander Remote) gồm hai phần cần kết nối riêng: agent chạy trên máy đích Rocky Linux và connector Remote Desktop Commander trong ChatGPT. Chỉ cài connector trong ChatGPT là chưa đủ để AI truy cập Rocky.
 
-Luồng điều khiển: **ChatGPT AI → RDC/MCP → Rocky scripts → GNS3 REST API/Telnet → GNS3 VM**. RDC không thay thế GNS3 Desktop, REST API hay GNS3 VM. Không commit thông tin đăng nhập RDC hoặc ChatGPT.
+1. Trong ChatGPT, mở [Remote Desktop Commander](https://mcp.desktopcommander.app/) và chọn kết nối. Đăng nhập/tạo tài khoản RDC nếu được hỏi.
+2. Trên Rocky, xem [hướng dẫn kết nối Linux chính thức](https://desktopcommander.app/help/devices/connect-computer), rồi chạy lệnh cài agent:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/scripts/remote/remote-linux.sh | sh
+   ```
+
+   Nếu thiếu Node.js, trình cài đặt sẽ hỏi trước khi cài. Có thể [xem script trên GitHub](https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/main/scripts/remote/remote-linux.sh) trước khi chạy.
+3. Hoàn tất đăng nhập bằng tài khoản RDC. Trang xác minh sẽ mở trong browser: đối chiếu mã trên trang với mã trong terminal rồi mới chọn **Verify device**. Nếu mã không khớp thì không xác minh.
+4. Giữ terminal/agent chạy khi AI cần dùng Rocky; xác nhận thiết bị hiển thị online trong RDC/ChatGPT. Sau khi Rocky khởi động lại, chạy lại lệnh setup theo hướng dẫn chính thức.
+
+RDC là dịch vụ bên ngoài repo; trạng thái giao diện và cách kết nối có thể thay đổi, nên dùng trang hướng dẫn chính thức ở trên khi các nhãn menu khác đi. Không đưa token RDC, mật khẩu hoặc thông tin ChatGPT vào repo.
+
+Luồng điều khiển: **ChatGPT connector → RDC/MCP → agent trên Rocky → scripts → GNS3 REST API/Telnet → GNS3 VM**. RDC không thay thế GNS3 Desktop, REST API hay GNS3 VM.
 
 ## 8. Dùng AI để dựng rồi học lại lab
 

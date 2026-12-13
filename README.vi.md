@@ -32,7 +32,7 @@ Người học ↔ ChatGPT / AI
 - **GNS3 VM** là Main server và nơi chạy QEMU appliance.
 - **GNS3 Desktop** là client trực quan. Trong cấu hình tham chiếu, VM được khởi động riêng trong VMware; Desktop kết nối tới VM như remote server.
 - **Rocky Linux** là máy automation bên ngoài GNS3. Scripts gọi REST API và Telnet tới GNS3 VM.
-- **RDC/MCP** cho phép AI truy cập Rocky theo quyền người dùng đã cấp. Người dùng khác phải tự cài và authorize RDC; thông tin đăng nhập không nằm trong repo.
+- **RDC/MCP** cho phép AI truy cập Rocky theo quyền người dùng đã cấp. Cần kết nối Remote Desktop Commander trong ChatGPT và cài/ghép nối agent trên Rocky; chỉ cấu hình một phía là chưa đủ. Xem [hướng dẫn dựng lại](docs/REBUILD.vi.md). Thông tin đăng nhập không nằm trong repo.
 
 ## AI sẽ làm gì khi được giao bài lab?
 
@@ -80,7 +80,7 @@ Chủ lab cho biết các image IOSv/IOSvL2 tham chiếu lấy từ Cisco Modeli
 
 Đọc [`docs/REBUILD.vi.md`](docs/REBUILD.vi.md) để cài GNS3/VMware/Rocky, cấu hình mạng và RDC. Hướng dẫn tiếng Anh đầy đủ hơn ở [`docs/REBUILD.md`](docs/REBUILD.md).
 
-Để AI thật sự dựng được lab, người dùng cần cho ChatGPT đọc được repo (kết nối GitHub hoặc cung cấp các file hướng dẫn), cài và authorize RDC/MCP cho Rocky, bật Rocky và GNS3 VM, cài image hợp lệ vào GNS3 VM, đồng thời điền cấu hình `configs/gns3.env` trên Rocky. Chỉ chia sẻ quyền/thiết bị RDC trong phạm vi người dùng chủ động cho phép.
+Để AI thật sự dựng được lab, người dùng cần cho ChatGPT đọc được repo (kết nối GitHub hoặc cung cấp các file hướng dẫn), kết nối RDC trong ChatGPT và cài/authorize agent trên Rocky, bật Rocky và GNS3 VM, cài image hợp lệ vào GNS3 VM, đồng thời điền cấu hình `configs/gns3.env` trên Rocky. Chỉ chia sẻ quyền/thiết bị RDC trong phạm vi người dùng chủ động cho phép.
 
 Tóm tắt các file:
 

@@ -158,9 +158,22 @@ The CLI self-test changes configuration on disposable nodes and deletes its disp
 
 ## 7. Connect an AI through RDC/MCP
 
-RDC is an optional remote execution channel outside GNS3 and outside this repo. Install/authorize Remote Desktop Commander for your own ChatGPT account, add the Rocky machine as an authorized device, and verify it is online. The AI can then run approved shell commands on Rocky, such as healthchecks or `labctl.py`, using the files cloned under `/opt/ai-lab`.
+RDC (Desktop Commander Remote) has two parts that must be connected: an agent running on the target Rocky Linux machine and the Remote Desktop Commander connector in ChatGPT. Connecting the ChatGPT app alone does not give it access to Rocky.
 
-RDC does not replace GNS3 Desktop, the GNS3 VM, the REST API, or Telnet; it gives the AI a controlled way to reach the Rocky automation host. Do not store RDC tokens, ChatGPT credentials, passwords, or private keys in the repo or in `gns3.env`.
+1. In ChatGPT, open [Remote Desktop Commander](https://mcp.desktopcommander.app/) and choose Connect. Sign in or create an RDC account if prompted.
+2. On Rocky, review the [official Linux computer setup guide](https://desktopcommander.app/help/devices/connect-computer), then run the agent setup command:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/scripts/remote/remote-linux.sh | sh
+   ```
+
+   If Node.js is missing, setup asks before installing it. You can [inspect the setup script on GitHub](https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/main/scripts/remote/remote-linux.sh) first.
+3. Complete sign-in with the RDC account. A verification page opens in a browser: compare its code with the terminal code, then select **Verify device**. Do not verify if the codes differ.
+4. Keep the terminal/agent running while the AI needs Rocky, and verify the device appears online in RDC/ChatGPT. After Rocky restarts, run the setup command again as instructed by the official guide.
+
+RDC is an external service, so its menus and setup flow may change; follow the official guide if labels differ. Do not store RDC tokens, ChatGPT credentials, passwords, or private keys in the repo or in `gns3.env`. Once connected, the AI can run approved commands on Rocky, such as healthchecks or `labctl.py`, using the files cloned under `/opt/ai-lab`.
+
+The control path is **ChatGPT connector → RDC/MCP → Rocky agent → Rocky scripts → GNS3 REST API/Telnet → GNS3 VM**. RDC does not replace GNS3 Desktop, the GNS3 VM, the REST API, or Telnet.
 
 ## 8. Reproduce the reference setup
 
