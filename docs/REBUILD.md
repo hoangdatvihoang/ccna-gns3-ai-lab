@@ -38,7 +38,7 @@ GNS3 Desktop is the client/UI. The GNS3 VM is the Main server and QEMU compute. 
 
 ## 3. Add IOS appliances and images to the GNS3 VM
 
-1. Obtain the Cisco IOSv/IOSvL2 image files through a source and license that permits your intended use. The owner of the reference lab reports using images from Cisco Modeling Labs Free 2.10. The repository does not redistribute them.
+1. Obtain Cisco Modeling Labs Free from [Cisco Software Central](https://software.cisco.com/download/home/286193282/type/286326381/release/CML-Free). The owner of the reference lab reports using CML-Free 2.10. Follow Cisco's license and use terms for the images. The repository does not redistribute IOSv/IOSvL2 or Windows guest images.
 2. In GNS3 Desktop, import the GNS3 appliance template (`.gns3a`) for **Cisco IOSv** and/or **Cisco IOSvL2** from GNS3's appliance registry/Marketplace.
 3. Treat the `.gns3a` file as a template/manifest. It lists versions, expected filenames, hashes and recommended node settings; it is not the router or switch OS image.
 4. In the required-files page, select the entry matching the image you possess. Confirm the filename/checksum and that the wizard finds the file. Select the GNS3 VM/Main server as the server/compute destination and finish the import.
@@ -47,6 +47,20 @@ GNS3 Desktop is the client/UI. The GNS3 VM is the Main server and QEMU compute. 
 7. Confirm the templates appear in GNS3 Desktop and that the GNS3 API sees them on the Main server.
 
 The reference filenames, versions, template IDs, and checksums are recorded in [../01_GNS3_ENVIRONMENT.md](../01_GNS3_ENVIRONMENT.md). Replace that inventory with values returned by the target server. Do not commit image files to GitHub.
+
+### Reference screenshots
+
+The screenshots below document the observed GNS3 appliance selections and reference image filenames. They are screenshots only; the image binaries are not included.
+
+![GNS3 IOSv appliance import showing IOSv 15.9(3)M12 ready to install](../assets/screenshots/gns3-iosv-import.png)
+
+![GNS3 IOSvL2 appliance import showing the installed 2020 image](../assets/screenshots/gns3-iosvl2-import.png)
+
+![GNS3 IOSv and IOSvL2 image filenames in the reference folder](../assets/screenshots/cisco-image-filenames.png)
+
+![GNS3 IOSvL2 template details and image filename](../assets/screenshots/iosvl2-template-details.png)
+
+![GNS3 IOSv template details and image filename](../assets/screenshots/iosv-template-details.png)
 
 ## 4. Prepare Rocky Linux as an external automation host
 
