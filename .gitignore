@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.pcap
+configs/*.secret
+configs/gns3.env
+configs/gns3.env.*
+!configs/gns3.env.example
+backups/*
+
+tmp/
