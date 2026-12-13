@@ -86,6 +86,7 @@ Clone this repository and install it at the path expected by the scripts:
 
 ```bash
 sudo git clone https://github.com/hoangdatvihoang/ccna-gns3-ai-lab.git /opt/ai-lab
+sudo chown -R "$(id -un):$(id -gn)" /opt/ai-lab
 cd /opt/ai-lab
 python3 -m pip install --user -r requirements.txt
 ```

@@ -46,6 +46,7 @@ These are reference values, not universal defaults. Before using the scripts, ve
 - Do not delete an existing user project or run cleanup against a project you did not create for the current task. Ask before any deletion when project ownership or disposability is unclear.
 - Self-tests create disposable projects, start nodes, and may configure devices. Run them only when the user asks for validation or authorizes the resource use.
 - For verification, distinguish infrastructure health from lab correctness. A healthcheck does not prove that a topology meets the CCNA task requirements.
+- For a completed learner lab, report the created project, device/port connections, IP/VLAN plan, commands applied, and the actual verification outputs. Explain why the configuration works and give the learner an ordered manual recreation exercise. Clearly label any part the scripts could not verify; do not claim complete validation without evidence.
 
 ## Secrets and public repository
 

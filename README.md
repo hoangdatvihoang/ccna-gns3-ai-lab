@@ -1,6 +1,8 @@
 # CCNA GNS3 AI Lab
 
-A reproducible personal CCNA lab with GNS3 VM as the shared Main server, GNS3 Desktop as the visual client, and Rocky Linux as an external automation host for AI-assisted lab creation and CLI verification.
+A reproducible CCNA learning lab where ChatGPT can build a requested GNS3 lab, verify it through device CLI/API checks, then explain the topology and commands so the learner can reproduce it manually. GNS3 VM runs the lab, GNS3 Desktop is the visual client, and Rocky Linux hosts the automation scripts that the AI reaches through Remote Desktop Commander (RDC/MCP).
+
+**Người Việt:** xem [README.vi.md](README.vi.md) và [hướng dẫn dựng lại bằng tiếng Việt](docs/REBUILD.vi.md).
 
 ## Architecture
 
@@ -15,6 +17,18 @@ GNS3 Desktop ──────────────────────�
 - **GNS3 Desktop** connects to the GNS3 VM as a remote server for the current setup. The VM is started separately in VMware Workstation; the GNS3 VM integration and local server options in Desktop are disabled.
 - **Rocky AI-LAB** is a separate automation host. It is not a GNS3 server. Scripts on Rocky call the GNS3 API and Telnet consoles.
 - **RDC/MCP** is the external access path used by the AI to run commands on Rocky. Each person must install/authorize their own RDC device and ChatGPT connection; RDC credentials or connection tokens are not part of this repository.
+
+## How the AI-assisted lab workflow is intended to work
+
+1. The learner gives ChatGPT a CCNA objective or lab requirement and asks it to read `AGENTS.md` plus the environment and automation references.
+2. The AI turns the requirement into a proposed topology, device/interface map, VLAN/IP plan, and verification checklist. It explains assumptions before making changes that the request did not authorize.
+3. With RDC/MCP authorized and Rocky online, the AI runs the repository scripts on Rocky. Those scripts call the GNS3 REST API to create the project, add nodes, connect links and control node/project lifecycle on the GNS3 VM Main server. Device CLI checks use Telnet through `pexpect`.
+4. The AI checks the resulting state and command output, reports what passed or failed, and distinguishes observed evidence from assumptions. A self-test or healthy server alone does not prove that a requested CCNA design is correct.
+5. After the lab is verified, the AI teaches it back: topology and port map, addressing table, commands, expected outputs, reasoning, and a manual recreation sequence for the learner.
+
+This repository provides the automation building blocks, not a universal solver for every possible lab. The AI can automate the GNS3 lifecycle and device CLI paths represented by these scripts; new device types, unsupported commands, GUI-only tasks, or a lab-specific verification method may need additional work or manual checks. Windows 7 desktop/application interaction remains manual.
+
+For a new AI chat, start with [`AGENTS.md`](AGENTS.md). For a new learner, start with [`README.vi.md`](README.vi.md), then follow the rebuild guide before asking the AI to create a lab.
 
 ## Current reference environment
 
