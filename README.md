@@ -43,7 +43,16 @@ GNS3 `.gns3a` appliance files are templates: they describe a node and expected i
 
 ## Rebuild from scratch
 
-Follow [docs/REBUILD.md](docs/REBUILD.md) for host setup, VMware networking, GNS3 Desktop remote-server configuration, `.gns3a` import, Rocky dependencies, IP mapping, config creation, validation and RDC setup.
+Follow [docs/REBUILD.md](docs/REBUILD.md) for a complete rebuild, including host setup, VMware networking, GNS3 Desktop remote-server configuration, `.gns3a` import, Rocky dependencies, IP mapping, local config creation, validation and RDC setup. Start at the top and follow the numbered sections in order.
+
+The repository includes the automation source and the Markdown operating notes from `/opt/ai-lab`. After cloning, use the checklist in `docs/REBUILD.md` to install dependencies, create your own ignored `configs/gns3.env`, replace addresses and template IDs with those from your GNS3 server, and register RDC separately. The two Markdown references are for different purposes:
+
+- [01_GNS3_ENVIRONMENT.md](01_GNS3_ENVIRONMENT.md): reference inventory of the original machine, images, templates and IP assignments.
+- [CCNA_AI_LAB_AUTOMATION.md](CCNA_AI_LAB_AUTOMATION.md): what the automation scripts do and how the architecture is wired.
+- [notes/automation-usage.md](notes/automation-usage.md): quick command reference.
+- [docs/REBUILD.md](docs/REBUILD.md): step-by-step instructions for rebuilding on a new or reinstalled machine.
+
+The reference IPs and template IDs describe the existing lab; they are not universal defaults. The rebuild guide identifies which system each IP belongs to and how to replace them. The repository intentionally excludes live `configs/gns3.env`, credentials, and licensed VM images. Keep a private backup of machine-specific config or recreate it from `configs/gns3.env.example`.
 
 ## Rocky automation workspace
 
