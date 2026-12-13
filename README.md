@@ -32,12 +32,14 @@ GNS3 API and console host in the example config point to the **GNS3 VM** at `192
 ## Devices and images in the reference lab
 
 - Cisco IOSv router 15.9(3)M12
-- Cisco IOSvL2 multilayer switch image 2020
+- Cisco IOSvL2 Layer 2 switch image (2020), with some Layer 3 functions
 - VPCS endpoint
 - Linux Core 4.7.7 endpoint
 - Windows 7 GUI endpoint (manual interaction)
 
 The lab owner reports that the Cisco IOSv and IOSvL2 images in this setup were obtained from **Cisco Modeling Labs Free 2.10**. This repository contains no Cisco or Windows guest image binaries. Obtain images through a source and license that permits your intended use. The filenames, versions and checksums are documented for identification only.
+
+Cisco describes IOSvL2 as primarily a Layer 2 switch; the image also includes Layer 3 features such as SVI forwarding and inter-VLAN routing. Feature availability can depend on the image and configuration. See [Cisco's IOSvL2 documentation](https://developer.cisco.com/docs/modeling-labs/iosvl2/).
 
 GNS3 `.gns3a` appliance files are templates: they describe a node and expected image filenames/checksums; they do not contain the router/switch operating system image. Import the Cisco IOSv or IOSvL2 appliance into GNS3 Desktop, select the matching image, and install the template/image on the GNS3 VM Main server. IOSv requires the separate `IOSv_startup_config.img` support disk as declared by the GNS3 appliance.
 
@@ -45,7 +47,7 @@ GNS3 `.gns3a` appliance files are templates: they describe a node and expected i
 
 Follow [docs/REBUILD.md](docs/REBUILD.md) for a complete rebuild, including host setup, VMware networking, GNS3 Desktop remote-server configuration, `.gns3a` import, Rocky dependencies, IP mapping, local config creation, validation and RDC setup. Start at the top and follow the numbered sections in order.
 
-The repository includes the automation source and the Markdown operating notes from `/opt/ai-lab`. After cloning, use the checklist in `docs/REBUILD.md` to install dependencies, create your own ignored `configs/gns3.env`, replace addresses and template IDs with those from your GNS3 server, and register RDC separately. The two Markdown references are for different purposes:
+The repository includes the automation source and the Markdown operating notes from `/opt/ai-lab`. After cloning, use the checklist in `docs/REBUILD.md` to install dependencies, create your own ignored `configs/gns3.env`, replace addresses and template IDs with those from your GNS3 server, and register RDC separately. For an AI assistant with no prior chat context, start with [AGENTS.md](AGENTS.md), then use these references:
 
 - [01_GNS3_ENVIRONMENT.md](01_GNS3_ENVIRONMENT.md): reference inventory of the original machine, images, templates and IP assignments.
 - [CCNA_AI_LAB_AUTOMATION.md](CCNA_AI_LAB_AUTOMATION.md): what the automation scripts do and how the architecture is wired.
@@ -95,3 +97,7 @@ Windows 7 is a manual GUI endpoint and is not covered by the CLI self-test. A se
 - Use disposable projects for self-tests. Confirm the project ID before using `delete-project`.
 - Replace the reference IPs, template IDs, image filenames and checksums with values from the target GNS3 environment.
 - See [CCNA_AI_LAB_AUTOMATION.md](CCNA_AI_LAB_AUTOMATION.md) for command and implementation details.
+
+## License and third-party content
+
+The [MIT License](LICENSE) applies only to the original code and documentation authored for this repository. It does not grant rights to Cisco or Microsoft software/images, third-party appliance files, product names, or trademarks. Follow each third party's terms for those materials.
